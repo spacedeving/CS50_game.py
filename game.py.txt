@@ -1,0 +1,29 @@
+game.py
+
+import random
+
+def main():
+    while True: # loop forever
+        try:
+            level = int(input("Level: ")) # get the user input
+            if level > 0: # find out if the user input is a positive integer basically anything above zero
+                break
+        except ValueError:
+            continue
+    number = random.randint(1, level) # tell python to generate a random number between 1 and level
+    while True:
+        try:
+            guess = int(input("Guess: ")) # collect the input of the guess
+            if guess < 1:
+                    continue
+
+            elif guess < number:
+                print("Too small!")
+            elif guess > number:
+                print("Too large!")
+            else:
+                print("Just right!")
+                break
+        except ValueError:
+            continue
+main()
